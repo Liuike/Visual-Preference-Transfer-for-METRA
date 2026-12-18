@@ -1,6 +1,6 @@
 """M6 GuidedMETRA: Vanilla METRA, Frozen DoDont Baseline & Hierarchical DoDont.
 
-Subclasses official METRA (Project Idea-code/METRA/iod/metra.py) without
+Subclasses official METRA (visual_preference_transfer/METRA/iod/metra.py) without
 modifying upstream METRA files. Enforces all scientific invariants:
   - METRA traj_encoder (phi_theta) and dual_lam constraint remain 100% unchanged.
   - Multiplicative reward modulation w_t * r_M (detached) is applied to SAC only.

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="${PROJECT_ROOT:-/oscar/scratch/ezhan153/metra-quadruped-1952a}"
+PROJECT_ROOT="${PROJECT_ROOT:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 PKG_DIR="${PKG_DIR:-${PROJECT_ROOT}/hierarchical_dodont}"
 LOG_DIR="${LOG_DIR:-${PROJECT_ROOT}/logs}"
 PRESET_DIR="${PRESET_DIR:-${PKG_DIR}/artifacts/obs_normalizer_presets}"
@@ -13,7 +13,7 @@ if [[ "${DRY_RUN:-0}" != "1" ]]; then
     for f in \
         "${PRESET_DIR}/quad_target_long_light.json" \
         "${PRESET_DIR}/quad_target_long_light.sha256" \
-        "${PKG_DIR}/artifacts/oscar_framediff_locked/bundle_66352eb52b3c/framediff_scorer.pt"
+        "${FRAMEDIFF_CKPT:-$(test -f "${PKG_DIR}/artifacts/oscar_framediff_locked/bundle_66352eb52b3c/framediff_scorer.pt" && echo "${PKG_DIR}/artifacts/oscar_framediff_locked/bundle_66352eb52b3c/framediff_scorer.pt" || echo "${PKG_DIR}/artifacts/scorers/framediff_scorer.pt")}"
     do
         if [[ ! -f "$f" ]]; then
             echo "Missing required artifact: ${f}" >&2

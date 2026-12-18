@@ -8,14 +8,15 @@
 #SBATCH --mem=32G
 #SBATCH --time=00:55:00
 #SBATCH --array=0-1%2
-#SBATCH --output=/oscar/scratch/ezhan153/metra-quadruped-1952a/logs/%x_%A_%a.out
-#SBATCH --error=/oscar/scratch/ezhan153/metra-quadruped-1952a/logs/%x_%A_%a.err
+#SBATCH --output=logs/%x_%A_%a.out
+#SBATCH --error=logs/%x_%A_%a.err
 
 set -euo pipefail
 
 # Resolve the shared launcher from PKG_DIR / PROJECT_ROOT rather than BASH_SOURCE[0],
 # because Slurm executes a spooled copy of this batch script outside scripts/.
-PROJECT_ROOT="${PROJECT_ROOT:-/oscar/scratch/ezhan153/metra-quadruped-1952a}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="${PROJECT_ROOT:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 PKG_DIR="${PKG_DIR:-${PROJECT_ROOT}/hierarchical_dodont}"
 SHARED_LAUNCHER="${SHARED_LAUNCHER:-${PKG_DIR}/scripts/vjepa_v2_ratio025_norm2m_12runs_l40s.sbatch}"
 

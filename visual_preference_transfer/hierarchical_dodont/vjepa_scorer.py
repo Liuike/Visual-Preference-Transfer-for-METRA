@@ -27,8 +27,7 @@ from torch import nn
 _HERE = Path(__file__).resolve().parent
 _PROJECT = _HERE.parents[1]
 _WORKSPACE = _PROJECT.parent
-_SOURCE_PROJECT = _WORKSPACE / "Project Idea-code"
-DEFAULT_SOURCE_DIR = _SOURCE_PROJECT / "dodont-quadruped" / ".work" / "source"
+DEFAULT_SOURCE_DIR = _HERE.parent / "dodont-quadruped" / ".work" / "source"
 DEFAULT_VJEPA_PYTHON = _PROJECT / ".venv_vjepa" / "Scripts" / "python.exe"
 DEFAULT_VJEPA_HEAD_PATH = _HERE / "artifacts" / "scorers" / "vjepa_v2_head.pt"
 VJEPA_MODEL_ID = "facebook/vjepa2-vitl-fpc64-256"

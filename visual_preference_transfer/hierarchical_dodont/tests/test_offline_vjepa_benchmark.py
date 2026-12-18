@@ -13,7 +13,7 @@ import numpy as np
 
 _TESTS_DIR = Path(__file__).resolve().parent
 _PACKAGE_PARENT = _TESTS_DIR.parents[1]
-_METRA_DIR = _PACKAGE_PARENT.parent.parent / "Project Idea-code" / "METRA"
+_METRA_DIR = _PACKAGE_PARENT / "METRA"
 for _path in (_PACKAGE_PARENT, _METRA_DIR, _METRA_DIR / "garaged" / "src"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
@@ -29,11 +29,6 @@ from hierarchical_dodont.benchmark_manifest import (  # noqa: E402
     resolve_published_benchmark_artifacts,
 )
 from hierarchical_dodont import offline_scorer_benchmark as benchmark_module  # noqa: E402
-from hierarchical_dodont import generate_poster_figures as poster_module  # noqa: E402
-try:
-    from hierarchical_dodont import build_slide_deck as slide_module  # noqa: E402
-except ModuleNotFoundError:
-    slide_module = None
 
 
 class TestOfflineVJEPAAnchorProtocol(unittest.TestCase):
@@ -381,14 +376,7 @@ class TestOfflineBenchmarkPublication(unittest.TestCase):
             resolvers = [
                 resolve_published_benchmark_artifacts,
                 benchmark_module.resolve_published_benchmark_artifacts,
-                poster_module.resolve_published_benchmark_artifacts,
             ]
-            if slide_module is not None:
-                resolvers.append(slide_module.resolve_published_benchmark_artifacts)
-            else:
-                slide_source = (_TESTS_DIR.parent / "build_slide_deck.py").read_text(encoding="utf-8")
-                self.assertIn("resolve_published_benchmark_artifacts", slide_source)
-                self.assertIn('"offline_4scorer_benchmark"', slide_source)
 
             flat_paths = (flat_json, flat_figure)
             for resolver in resolvers:

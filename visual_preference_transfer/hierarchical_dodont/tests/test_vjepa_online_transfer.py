@@ -21,7 +21,7 @@ _PKG_DIR = _TESTS_DIR.parent
 _PROJECT_DIR = _PKG_DIR.parent
 _METRA_CANDIDATES = (
     _PROJECT_DIR / "METRA",
-    _PROJECT_DIR.parents[1] / "Project Idea-code" / "METRA",
+    _PROJECT_DIR / "METRA",
 )
 _METRA_DIR = next((path for path in _METRA_CANDIDATES if path.is_dir()), _METRA_CANDIDATES[0])
 for _path in (_PROJECT_DIR, _METRA_DIR, _METRA_DIR / "garaged" / "src"):

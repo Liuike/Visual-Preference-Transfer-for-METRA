@@ -1,7 +1,7 @@
 {
   "all_targets_met_criterion": false,
   "duplicate_keys": [],
-  "exp_group_dir": "/oscar/scratch/ezhan153/metra-quadruped-1952a/hierarchical_dodont/exp/BehaviorTransfer-1M",
+  "exp_group_dir": "<PROJECT_ROOT>/hierarchical_dodont/exp/BehaviorTransfer-1M",
   "invalid_runs": [],
   "matrix_complete": true,
   "missing_cells": [],

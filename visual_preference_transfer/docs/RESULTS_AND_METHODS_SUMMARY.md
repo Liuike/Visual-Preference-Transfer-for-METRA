@@ -37,7 +37,7 @@ $$\lambda_{\text{eff}} = \min\!\left(\rho \cdot \frac{\widehat{\text{EMA}}\big(\
 
 All results evaluate final checkpoints under `behavior_transfer_eval_v2` (96 deterministic rollouts per run: 32 unit-norm skills × 3 fixed reset seeds, 200 decisions = 400 substeps). Reported spreads are `mean ± std` (`ddof=0`) across `n = 3` independent training seeds (`0, 1, 2`).
 
-![Vanilla METRA vs DINOv2 v2 Metrics](figures/metra_vs_dino_v2_ratio025_metrics.png)
+![Vanilla METRA vs DINOv2 v2 Metrics](../../results/figures/metrics_summary.png)
 
 | Embodiment | Method | Primary Locomotion | Upright Final-Half | Net Disp (m) | Endpoint Spread (m) | Native DMC Reward | Auto $\lambda_{\text{eff}}$ (mean / final) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -58,14 +58,14 @@ All results evaluate final checkpoints under `behavior_transfer_eval_v2` (96 det
 2. **Modest cross-embodiment locomotion gain on `cheetah` with posture/spread trade-offs:** Unlike the earlier 1M unnormalized baseline (where state METRA stalled at `0.069 m` spread), 2M state-normalized Vanilla METRA is a strong baseline (`13.30 m` disp, `15.58 m` spread). Even against this strong baseline, all 3 DINOv2 `v2` seeds outperformed all 3 baseline seeds on primary locomotion (`+12.6%`) and net displacement (`+12.9%`), though uprightness was mixed (`+1.7 pp` mean, with seed 0 lower at `59.3%`) and endpoint spread had higher variance (`13.80 ± 4.07 m`, driven by seed 2 collapsing to `8.32 m`).
 3. **Self-calibrating dimensionless scaling works cleanly across robots:**
 
-![EMA Scaling Training Dynamics](figures/dino_v2_ratio025_training_dynamics.png)
+![EMA Scaling Training Dynamics](../../results/figures/training_dynamics.png)
 
    Across all 2M transitions, `std(bonus) / std(r_METRA)` stayed pinned near `0.25` on all three robots, while $\lambda_{\text{eff}}$ automatically scaled from `~0.35–0.46` on quadrupeds up to `~0.54–0.65` on `cheetah` with minimal inter-seed variance. `Mean s_t` curves for `quad_nominal` and red-torso `quad_target_long_light` overlapped closely (`-0.25 → +0.14`), consistent with reduced color-shift sensitivity.
 4. **Visual rollout confirmation (seed 0):**
 
-![Median Skill Rollout Filmstrip](figures/metra_vs_dino_v2_ratio025_filmstrip.png)
+![Median Skill Rollout Filmstrip](../../results/figures/rollout_filmstrip.png)
 
-   On both quadrupeds, Vanilla METRA's median skill (`#16/32`) flips upside-down (`up = -0.99 / -0.95`), whereas DINOv2 `v2` ($\rho=0.25$) walks smoothly upright (`up = 0.97–1.00`) across the arena (see `skill_videos/compare_norm2m_vs_dino_v2_ratio025_*.mp4`). On `cheetah` seed 0, visual inspection also exposes the cross-embodiment posture limit: late in the rollout (`t = 3.6 s`), the cheetah pitches (`up = -0.35`) while DINOv2 `v2` still outputs `s = +0.21` because side-view cheetah sits near-neutral on the quadruped-trained `u_st` axis.
+   On both quadrupeds, Vanilla METRA's median skill (`#16/32`) flips upside-down (`up = -0.99 / -0.95`), whereas DINOv2 `v2` ($\rho=0.25$) walks smoothly upright (`up = 0.97–1.00`) across the arena (see `../../results/videos/compare_*.mp4`). On `cheetah` seed 0, visual inspection also exposes the cross-embodiment posture limit: late in the rollout (`t = 3.6 s`), the cheetah pitches (`up = -0.35`) while DINOv2 `v2` still outputs `s = +0.21` because side-view cheetah sits near-neutral on the quadruped-trained `u_st` axis.
 
 ---
 
@@ -87,9 +87,9 @@ All results evaluate final checkpoints under `behavior_transfer_eval_v2` (96 det
 ## 5. Included Files in This Bundle
 
 - `RESULTS_AND_METHODS_SUMMARY.md` — this report
-- `figures/metra_vs_dino_v2_ratio025_metrics.png` — 3-seed bar + dot metrics comparison (Vanilla METRA vs. DINOv2 `v2` $\rho=0.25$)
-- `figures/dino_v2_ratio025_training_dynamics.png` — 2M-step $\lambda_{\text{eff}}$, realized std ratio, and online DINOv2 `v2` score trajectories
-- `figures/metra_vs_dino_v2_ratio025_filmstrip.png` — median-skill (`#16/32`, seed 0) visual rollout filmstrip across all 3 robots
+- `../../results/figures/metrics_summary.png` — 3-seed bar + dot metrics comparison (Vanilla METRA vs. DINOv2 `v2` $\rho=0.25$)
+- `../../results/figures/training_dynamics.png` — 2M-step $\lambda_{\text{eff}}$, realized std ratio, and online DINOv2 `v2` score trajectories
+- `../../results/figures/rollout_filmstrip.png` — median-skill (`#16/32`, seed 0) visual rollout filmstrip across all 3 robots
 - `figures/old_vs_new_metra_dino_comparison.png` — 1M unnormalized vs. 2M normalized METRA baseline & frozen DINOv2 `v1` diagnostic
 - `skill_videos/compare_norm2m_vs_dino_v2_ratio025_{quad_nominal,quad_target_long_light,cheetah}.mp4` — side-by-side Best / Median / Lower-Q skill videos (Vanilla METRA vs. DINOv2 `v2` $\rho=0.25$) with live DINOv2 `v2` HUD
 - `skill_videos/{quad_nominal,quad_target_long_light,cheetah}_old_vs_new_metra_dino.mp4` — 1M unnormalized vs. 2M normalized baseline comparison videos

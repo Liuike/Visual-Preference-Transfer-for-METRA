@@ -16,7 +16,7 @@ Implements **Reusable Hierarchical Preference Priors for Cross-Embodiment Skill 
 
 ## Usage (METRA Python 3.8.20 Environment)
 
-Run all commands from `Project Idea-code/`:
+Run all commands from `visual_preference_transfer/`:
 
 ### 1. Run Unit & Integration Tests
 ```powershell

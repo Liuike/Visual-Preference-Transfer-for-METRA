@@ -1,6 +1,6 @@
 {
   "action_repeat": 2,
-  "checkpoint_path": "/oscar/scratch/ezhan153/metra-quadruped-1952a/hierarchical_dodont/exp/FrameDiffRatio025-Norm2M/quad_long_light_framediff_ratio025__seed1__rho0.25__m0.005__ep1250__to100__fd66352eb5__norm-3d22faf7/option_policy_final.pt",
+  "checkpoint_path": "<PROJECT_ROOT>/hierarchical_dodont/exp/FrameDiffRatio025-Norm2M/quad_long_light_framediff_ratio025__seed1__rho0.25__m0.005__ep1250__to100__fd66352eb5__norm-3d22faf7/option_policy_final.pt",
   "checkpoint_sha256": "c51b77d024a4833f3ef3d089e45c7ffc7f34bac1f4f90083d6c9be39e4eaab6e",
   "dim_option": 4,
   "discrete": false,

@@ -82,6 +82,6 @@ Zero-shot offline probes (all models trained strictly on the 8 `quad_nominal` cl
 
 ## 5. Reproducibility & Oscar Artifacts
 
-- **Baselines (`BehaviorTransfer-1M`):** `/oscar/scratch/ezhan153/metra-quadruped-1952a/hierarchical_dodont/artifacts/oscar_behavior_locked/behavior_transfer_summary_BehaviorTransfer-1M.json`
-- **FrameDiff CNN (`FrameDiffTransfer-1M`):** `/oscar/scratch/ezhan153/metra-quadruped-1952a/hierarchical_dodont/artifacts/oscar_framediff_locked/framediff_transfer_summary_FrameDiffTransfer-1M.json` (`bundle_66352eb52b3c/ready_bundle_ba2cfa4cf146.json`)
-- **DINOv2 (`DINOv2Transfer-1M`):** `/oscar/scratch/ezhan153/metra-quadruped-1952a/hierarchical_dodont/artifacts/oscar_dino_locked/dino_transfer_summary_DINOv2Transfer-1M.json` (`bundle_569553fa8d7a/ready_bundle_bcfb6249fd2c.json`)
+- **Baselines (`BehaviorTransfer-1M`):** `visual_preference_transfer/hierarchical_dodont/artifacts/oscar_behavior_locked/behavior_transfer_summary_BehaviorTransfer-1M.json`
+- **FrameDiff CNN (`FrameDiffTransfer-1M`):** `visual_preference_transfer/hierarchical_dodont/artifacts/oscar_framediff_locked/framediff_transfer_summary_FrameDiffTransfer-1M.json` (`bundle_66352eb52b3c/ready_bundle_ba2cfa4cf146.json`)
+- **DINOv2 (`DINOv2Transfer-1M`):** `visual_preference_transfer/hierarchical_dodont/artifacts/oscar_dino_locked/dino_transfer_summary_DINOv2Transfer-1M.json` (`bundle_569553fa8d7a/ready_bundle_bcfb6249fd2c.json`)

@@ -1,6 +1,6 @@
 {
   "duplicate_keys": [],
-  "exp_group_dir": "/oscar/scratch/ezhan153/metra-quadruped-1952a/hierarchical_dodont/exp/MetraStateNorm-2M",
+  "exp_group_dir": "<PROJECT_ROOT>/hierarchical_dodont/exp/MetraStateNorm-2M",
   "invalid_runs": [],
   "matrix_complete": true,
   "missing_cells": [],

@@ -1,0 +1,26 @@
+# Exact source-clip reconstruction environment (Python 3.13)
+# Used by visual_preference_transfer/dodont-quadruped/recreate.py and train_scorer.py.
+#
+# Install with uv:
+#   uv venv .venv_clips --python 3.13
+#   uv pip install --python .venv_clips/bin/python -r requirements/dataset-py313.txt
+#   uv pip install --python .venv_clips/bin/python --no-deps dm-control==1.0.34
+#   # Optional (to retrain the baseline RGB DoDont CNN):
+#   # uv pip install --python .venv_clips/bin/python --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+
+absl-py==2.5.1
+dm-env==2.0
+dm-tree==0.1.10
+etils==1.15.0
+fsspec[http]==2026.9.0
+glfw==2.11.0
+imageio-ffmpeg==0.8.2
+lxml==6.2.0
+mujoco==3.3.7
+numpy==2.3.5
+pillow==13.0.0
+protobuf==7.36.2
+pyopengl==3.1.10
+requests==2.34.2
+scipy==1.18.1
+setuptools==84.2.1

@@ -1,7 +1,7 @@
-# V-JEPA 2 (`center_gauss`, Full-Only) — Preliminary Online 2M Normalized METRA Results
+# V-JEPA 2 (`center_gauss`, Full-Only) — Online 2M Normalized METRA Results
 
-- **Status:** Preliminary (`5/6` `center_gauss` runs complete from Oscar Slurm array `10335957`; `cheetah` seed 2 `10335957_8` still running; `uniform` tasks cancelled).
-- **Machine-readable summary:** `vjepa_v2_ratio025_norm2m_preliminary_summary.json`
+- **Status:** Complete (`6/6` `center_gauss` runs complete from Slurm array `10335957`: `quad_target_long_light` seeds `0, 1, 2` and `cheetah` seeds `0, 1, 2`; `uniform` tasks were cancelled).
+- **Machine-readable summary (5-run snapshot):** `vjepa_v2_ratio025_norm2m_preliminary_summary.json` *(cheetah seed 2 completed after snapshot export and is included below).*
 - **Protocol parity:** Exact match to `DinoV2Ratio025-Norm2M` and `MetraStateNorm-2M` (`2,000,000` transitions, `n_epochs=1250`, `traj_batch_size=8`, `max_path_length=200`, `trans_optimization_epochs=100`, pinned per-target preset observation normalizers, detached EMA std-ratio `rho=0.25`, `momentum=0.005`, `eps=1e-4`, `max_lambda=10.0`, `behavior_lambda=0.0`, 96-rollout deterministic evaluation).
 - **V-JEPA 2 scorer & causal cadence:**
   - Backbone: `facebook/vjepa2-vitl-fpc64-256` (revision `b3c1679b7c34d3255ef3547f27c7b226aefab26f`, `model.safetensors` SHA-256 `25466aef85727d16546c6cf8c99f12fcfad9cbca8225d45f23685e2e025b786b`)
@@ -26,17 +26,18 @@ Per-seed V-JEPA 2 `center_gauss` (`quad_target_long_light`):
 - **Seed 1:** `primary=0.3106`, `upright_h2=12.8%`, `upright_mean=-0.0909`, `dmc=0.2122`, `spread=7.75`, `disp=5.89 m` (`02:25:22`)
 - **Seed 2:** `primary=0.3156`, `upright_h2=12.6%`, `upright_mean=-0.1085`, `dmc=0.2023`, `spread=11.59`, `disp=9.26 m` (`02:20:06`)
 
-### Cross-Embodiment Cheetah (`cheetah`, 2/3 seeds complete; seed 2 still running)
+### Cross-Embodiment Cheetah (`cheetah`, 3/3 seeds complete)
 
 | Method | Seeds | `primary_locomotion` | `upright_final_half` | `upright_mean` | `native_dmc` | `endpoint_spread` | `net_disp (m)` |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Vanilla METRA (2M)** | 3 (`0,1,2`) | `0.3321 ± 0.0081` | `72.8%` | `+0.7415` | `0.1624` | `15.58` | `13.30` |
-| **DINOv2 v2 (ρ=0.25)** | 3 (`0,1,2`) | **`0.3738 ± 0.0207`** | **`74.5%`** | **`+0.7767`** | **`0.1699`** | `13.80` | **`15.01`** |
-| **V-JEPA 2 `center_gauss` (ρ=0.25)** | 2 (`0,1`) | **`0.3119 ± 0.0242`** | **`54.1%`** | **`+0.5339`** | **`0.1394`** | `15.77` | `12.31` |
+| **Posture-Gated DINOv2 (ρ=0.25)** | 3 (`0,1,2`) | **`0.3738 ± 0.0207`** | **`74.5%`** | **`+0.7767`** | **`0.1699`** | `13.80` | **`15.01`** |
+| **V-JEPA 2 `center_gauss` (ρ=0.25)** | 3 (`0,1,2`) | **`0.3025 ± 0.0238`** | **`60.0%`** | **`+0.5573`** | **`0.1438`** | `15.24` | `11.90` |
 
 Per-seed V-JEPA 2 `center_gauss` (`cheetah`):
 - **Seed 0:** `primary=0.3361`, `upright_h2=56.0%`, `upright_mean=+0.6563`, `dmc=0.1458`, `spread=16.75`, `disp=13.37 m` (`01:19:39`)
 - **Seed 1:** `primary=0.2877`, `upright_h2=52.2%`, `upright_mean=+0.4114`, `dmc=0.1329`, `spread=14.80`, `disp=11.26 m` (`01:16:58`)
+- **Seed 2:** `primary=0.2836`, `upright_h2=71.9%`, `upright_mean=+0.6043`, `dmc=0.1526`, `spread=14.16`, `disp=11.07 m`
 
 ---
 

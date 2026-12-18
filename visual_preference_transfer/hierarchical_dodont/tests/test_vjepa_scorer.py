@@ -13,7 +13,7 @@ import numpy as np
 
 _THIS_DIR = Path(__file__).resolve().parent
 _PACKAGE_PARENT = _THIS_DIR.parents[1]
-_METRA_DIR = _PACKAGE_PARENT.parent.parent / "Project Idea-code" / "METRA"
+_METRA_DIR = _PACKAGE_PARENT / "METRA"
 for _path in (_PACKAGE_PARENT, _METRA_DIR, _METRA_DIR / "garaged" / "src"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))

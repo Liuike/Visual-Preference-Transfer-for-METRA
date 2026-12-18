@@ -8,14 +8,14 @@
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
 #SBATCH --array=0-2%2
-#SBATCH --output=/oscar/scratch/ezhan153/metra-quadruped-1952a/logs/%x_%A_%a.out
-#SBATCH --error=/oscar/scratch/ezhan153/metra-quadruped-1952a/logs/%x_%A_%a.err
+#SBATCH --output=logs/%x_%A_%a.out
+#SBATCH --error=logs/%x_%A_%a.err
 
 set -euo pipefail
 
 # 3. Project-root discovery and path setup
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="${PROJECT_ROOT:-/oscar/scratch/ezhan153/metra-quadruped-1952a}"
+PROJECT_ROOT="${PROJECT_ROOT:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 if [[ "$PROJECT_ROOT" != /* ]]; then
     PROJECT_ROOT="$(pwd)/${PROJECT_ROOT}"
 fi
@@ -49,7 +49,10 @@ if (( TASK_ID >= 0 && TASK_ID < 3 )); then
     UNIT_LENGTH="1"
     HEAD_VERSION="v2"
     DINO_SHA256="$DINO_V2_SHA256"
-    DINO_CKPT="${DINO_BUNDLE_ROOT}/bundle_${DINO_V2_SHA256:0:12}/dino_head.pt"
+    DINO_CKPT="${DINO_CKPT:-${DINO_BUNDLE_ROOT}/bundle_${DINO_V2_SHA256:0:12}/dino_head.pt}"
+    if [[ ! -f "$DINO_CKPT" && -f "${PKG_DIR}/artifacts/scorers/dino_v2_head.pt" ]]; then
+        DINO_CKPT="${PKG_DIR}/artifacts/scorers/dino_v2_head.pt"
+    fi
     BEHAVIOR_RATIO="${BEHAVIOR_RATIO:-0.25}"
     BEHAVIOR_RATIO_MOMENTUM="${BEHAVIOR_RATIO_MOMENTUM:-0.005}"
     BEHAVIOR_RATIO_EPS="${BEHAVIOR_RATIO_EPS:-1e-4}"

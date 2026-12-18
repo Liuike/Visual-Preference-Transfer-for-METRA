@@ -5,9 +5,15 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .venv/
-.venv_vjepa/
+.venv_*/
 venv/
 .work/
+
+# Upstream METRA checkout & runtime outputs
+visual_preference_transfer/METRA/
+logs/
+exp/
+visual_preference_transfer/hierarchical_dodont/exp/
 
 # Office / OS Temp Files
 ~$*.pptx
