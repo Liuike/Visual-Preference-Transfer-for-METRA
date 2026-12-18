@@ -15,7 +15,7 @@ This guide is for any engineer or coding agent replicating the experiments, scor
   - `METRA/`: **Not committed** — must be cloned from upstream `seohongpark/METRA` at commit `e08e76290ca7db7ecd0b4a0752383a17a7a536e4` and patched with `metra-baseline/metra_repo.patch`. Never edit upstream METRA directly outside the patch.
   - `dodont-quadruped/`: Reconstructs the 8 pinned `quad_nominal` clips (`recreate.py` + `manifest.json`) and trains the baseline 6-channel RGB DoDont CNN (`train_scorer.py`).
   - `hierarchical_dodont/`: Main Python package (`dino_scorer.py`, `framediff_scorer.py`, `vjepa_scorer.py`, `vjepa_sidecar.py`, `obs_normalizer.py`, `offline_scorer_benchmark.py`, `evaluate_behavior_transfer.py`, `online/`, `scripts/`, `tests/`, `artifacts/`).
-- **`results/`** — Curated public figures and side-by-side comparison videos/GIFs.
+- **`results/`** — Curated figures (`results/figures/`) and side-by-side rollout GIFs (`results/gifs/`) shown in the blog post.
 
 ### Non-Negotiable Scientific Invariants
 
